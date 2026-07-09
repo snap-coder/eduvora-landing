@@ -7,31 +7,39 @@ import {
   Shield, ArrowRight, CheckCircle2, GraduationCap,
   BookOpen, UserCheck, Layers, Zap, Sun, Moon,
 } from "lucide-react"
-import { SCHOOL_NAME } from "@/lib/brand"
+import { SCHOOL_NAME, SCHOOL_TAGLINE } from "@/lib/brand"
 
 // ─── Theme ───────────────────────────────────────────────────────────────────
 
 type C = {
   bg: string; bgAlt: string; card: string; cardHover: string
   border: string; borderStrong: string; brand: string; brandLight: string
-  brandGlow: string; txt: string; txtSub: string; txtMuted: string
+  brandGlow: string; brandGrad: string; txt: string; txtSub: string; txtMuted: string
   navBg: string; dark: boolean
 }
 
+const PALETTE_YELLOW = "#E0B83D"
+const PALETTE_SKY = "#4AABCC"
+const PALETTE_BLUE_SOFT = "#2E88B0"
+const PALETTE_BLUE_MED = "#1A6F94"
+const PALETTE_YELLOW_TEXT = "#C49A28"
+const GRAD_MAIN = `linear-gradient(135deg, ${PALETTE_YELLOW} 0%, ${PALETTE_SKY} 50%, ${PALETTE_BLUE_MED} 100%)`
+const GRAD_H = `linear-gradient(90deg, ${PALETTE_YELLOW}, ${PALETTE_BLUE_MED})`
+
 const DARK: C = {
-  bg: "#060A14", bgAlt: "#0C1120", card: "rgba(255,255,255,0.04)",
-  cardHover: "rgba(255,255,255,0.07)", border: "rgba(255,255,255,0.08)",
-  borderStrong: "rgba(255,255,255,0.14)", brand: "#6366F1", brandLight: "#818CF8",
-  brandGlow: "rgba(99,102,241,0.15)", txt: "#EDF0FF", txtSub: "#7B849C",
-  txtMuted: "#394260", navBg: "rgba(6,10,20,0.86)", dark: true,
+  bg: "#0A1219", bgAlt: "#101C28", card: "rgba(255,255,255,0.05)",
+  cardHover: "rgba(255,255,255,0.08)", border: "rgba(46,136,176,0.2)",
+  borderStrong: "rgba(26,111,148,0.32)", brand: PALETTE_BLUE_MED, brandLight: PALETTE_BLUE_SOFT,
+  brandGlow: "rgba(26,111,148,0.28)", brandGrad: GRAD_MAIN, txt: "#E4F0F7", txtSub: "#6AADCE",
+  txtMuted: "#3D6A82", navBg: "rgba(10,18,25,0.94)", dark: true,
 }
 
 const LIGHT: C = {
-  bg: "#F2F1ED", bgAlt: "#E8E6E0", card: "#FFFFFF",
-  cardHover: "#F8F7F4", border: "rgba(0,0,0,0.07)", borderStrong: "rgba(0,0,0,0.14)",
-  brand: "#5558E8", brandLight: "#6366F1", brandGlow: "rgba(85,88,232,0.09)",
-  txt: "#09090F", txtSub: "#5B6275", txtMuted: "#9CA3B0",
-  navBg: "rgba(242,241,237,0.88)", dark: false,
+  bg: "#E8F1F6", bgAlt: "#D8E8F0", card: "#F7FBFD",
+  cardHover: "#EFF6FA", border: "rgba(26,111,148,0.22)", borderStrong: "rgba(26,111,148,0.34)",
+  brand: PALETTE_BLUE_MED, brandLight: PALETTE_BLUE_SOFT, brandGlow: "rgba(26,111,148,0.22)",
+  brandGrad: GRAD_MAIN, txt: "#0F2A3D", txtSub: "#2E5570", txtMuted: "#4A7A94",
+  navBg: "rgba(232,241,246,0.94)", dark: false,
 }
 
 const Ctx = createContext<{ c: C; toggle: () => void }>({ c: DARK, toggle: () => {} })
@@ -132,7 +140,7 @@ function Nav() {
     }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 60 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-          <div style={{ width: 30, height: 30, borderRadius: 8, background: `linear-gradient(135deg, ${c.brand}, #4338CA)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 30, height: 30, borderRadius: 8, background: GRAD_MAIN, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <GraduationCap size={16} color="#fff" />
           </div>
           <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 17, color: c.txt, letterSpacing: "-0.02em" }}>{SCHOOL_NAME}</span>
@@ -150,7 +158,7 @@ function Nav() {
           </button>
           <Link href="#get-access" style={{ fontSize: 13, fontWeight: 500, color: c.txtSub, textDecoration: "none", padding: "8px 12px" }}>Sign in</Link>
           <Link href="#get-access" style={{
-            fontSize: 13, fontWeight: 600, color: "#fff", background: c.brand,
+            fontSize: 13, fontWeight: 600, color: "#fff", background: c.brandGrad,
             padding: "8px 18px", borderRadius: 8, textDecoration: "none",
             display: "flex", alignItems: "center", gap: 5,
             transition: "opacity 0.2s",
@@ -173,14 +181,14 @@ function AttendanceWidget() {
   return (
     <div style={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 16, padding: "20px 22px", boxShadow: c.dark ? "0 12px 40px rgba(0,0,0,0.4)" : "0 8px 32px rgba(0,0,0,0.08)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-        <span style={{ fontSize: 12, fontWeight: 600, color: c.txtSub }}>Today's Attendance</span>
-        <span style={{ fontSize: 10, fontWeight: 700, color: "#22C55E", background: "rgba(34,197,94,0.12)", padding: "3px 8px", borderRadius: 999, letterSpacing: "0.04em" }}>● LIVE</span>
+        <span style={{ fontSize: 12, fontWeight: 600, color: c.txtSub }}>Live attendance</span>
+        <span style={{ fontSize: 10, fontWeight: 700, color: PALETTE_SKY, background: "rgba(26,111,148,0.28)", padding: "3px 8px", borderRadius: 999, letterSpacing: "0.04em" }}>● LIVE</span>
       </div>
       <div style={{ fontFamily: "var(--font-display)", fontSize: 36, fontWeight: 800, color: c.txt, letterSpacing: "-0.04em", lineHeight: 1, marginBottom: 14 }}>96.4%</div>
       <div style={{ height: 5, background: c.border, borderRadius: 999, marginBottom: 10 }}>
-        <div style={{ height: "100%", width: "96.4%", background: "linear-gradient(90deg, #22C55E, #16A34A)", borderRadius: 999 }} />
+        <div style={{ height: "100%", width: "96.4%", background: GRAD_H, borderRadius: 999 }} />
       </div>
-      <div style={{ fontSize: 12, color: c.txtSub }}><b style={{ color: c.txt }}>47</b> present · <b style={{ color: "#EF4444" }}>2</b> absent</div>
+      <div style={{ fontSize: 12, color: c.txtSub }}><b style={{ color: c.txt }}>47</b> present · <b style={{ color: "#D48C8C" }}>2</b> absent</div>
     </div>
   )
 }
@@ -191,17 +199,17 @@ function FeeWidget() {
   return (
     <div style={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 16, padding: "20px 22px", boxShadow: c.dark ? "0 12px 40px rgba(0,0,0,0.4)" : "0 8px 32px rgba(0,0,0,0.08)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-        <span style={{ fontSize: 12, fontWeight: 600, color: c.txtSub }}>Fee Collection</span>
-        <span style={{ fontSize: 11, color: c.txtMuted }}>April 2025</span>
+        <span style={{ fontSize: 12, fontWeight: 600, color: c.txtSub }}>Fee collection</span>
+        <span style={{ fontSize: 11, color: c.txtMuted }}>This month</span>
       </div>
       <div style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 800, color: c.txt, letterSpacing: "-0.04em", lineHeight: 1.1, marginBottom: 4 }}>₹84,200</div>
-      <div style={{ fontSize: 12, color: "#22C55E", fontWeight: 600, marginBottom: 14 }}>↑ 12% vs last month</div>
+      <div style={{ fontSize: 12, color: PALETTE_BLUE_SOFT, fontWeight: 600, marginBottom: 14 }}>↑ 12% vs last month</div>
       <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 36, marginBottom: 10 }}>
         {bars.map((h, i) => (
-          <div key={i} style={{ flex: 1, height: `${h}%`, background: c.brand, borderRadius: "3px 3px 0 0", opacity: i === 6 ? 1 : 0.25 + i * 0.1 }} />
+          <div key={i} style={{ flex: 1, height: `${h}%`, background: GRAD_H, borderRadius: "3px 3px 0 0", opacity: i === 6 ? 1 : 0.25 + i * 0.1 }} />
         ))}
       </div>
-      <div style={{ fontSize: 12, color: c.txtSub }}><b style={{ color: "#F59E0B" }}>6 pending</b> · <b style={{ color: "#22C55E" }}>43 cleared</b></div>
+      <div style={{ fontSize: 12, color: c.txtSub }}><b style={{ color: PALETTE_YELLOW_TEXT }}>6 pending</b> · <b style={{ color: PALETTE_BLUE_SOFT }}>43 cleared</b></div>
     </div>
   )
 }
@@ -211,20 +219,20 @@ function BusWidget() {
   const [pulse, setPulse] = useState(false)
   useEffect(() => { const i = setInterval(() => setPulse(p => !p), 1000); return () => clearInterval(i) }, [])
   return (
-    <div style={{ background: c.brand, borderRadius: 16, padding: "20px 22px", boxShadow: `0 12px 40px ${c.brandGlow}` }}>
+    <div style={{ background: c.brandGrad, borderRadius: 16, padding: "20px 22px", boxShadow: `0 12px 40px ${c.brandGlow}` }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
         <div style={{ width: 36, height: 36, borderRadius: 10, background: "rgba(255,255,255,0.18)", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Bus size={18} color="#fff" />
         </div>
         <div>
-          <div style={{ fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.65)" }}>Bus Route 3</div>
-          <div style={{ fontSize: 14, fontWeight: 700, color: "#fff" }}>Arriving soon</div>
+          <div style={{ fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.65)" }}>GPS tracking</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "#fff" }}>Live route update</div>
         </div>
       </div>
       <div style={{ fontFamily: "var(--font-display)", fontSize: 44, fontWeight: 900, color: "#fff", letterSpacing: "-0.05em", lineHeight: 1, marginBottom: 12 }}>4 min</div>
       <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
         <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff", opacity: pulse ? 1 : 0.35, boxShadow: pulse ? "0 0 8px rgba(255,255,255,0.8)" : "none", transition: "opacity 0.5s, box-shadow 0.5s" }} />
-        <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)", fontWeight: 500 }}>14 students aboard · Live</span>
+        <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)", fontWeight: 500 }}>Tracked across all routes · Live</span>
       </div>
     </div>
   )
@@ -244,25 +252,26 @@ function Hero() {
   })
   return (
     <section style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: mob ? "100px 24px 60px" : "100px 24px 80px", position: "relative", overflow: "hidden" }}>
-      <div style={{ position: "absolute", top: 0, right: 0, width: "55%", height: "100%", background: `radial-gradient(ellipse 65% 55% at 75% 45%, ${c.brandGlow} 0%, transparent 70%)`, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", top: 0, right: 0, width: "55%", height: "100%", background: `radial-gradient(ellipse 65% 55% at 75% 45%, rgba(224,184,61,0.16) 0%, rgba(26,111,148,0.18) 45%, transparent 70%)`, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", top: "20%", left: "-10%", width: "40%", height: "50%", background: "radial-gradient(ellipse, rgba(74,171,204,0.14) 0%, transparent 70%)", pointerEvents: "none" }} />
       <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(${c.border} 1px, transparent 1px), linear-gradient(90deg, ${c.border} 1px, transparent 1px)`, backgroundSize: "52px 52px", maskImage: "radial-gradient(ellipse 65% 85% at 25% 50%, black 0%, transparent 75%)", pointerEvents: "none" }} />
 
       <div style={{ maxWidth: 1200, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: mob ? "1fr" : "55fr 45fr", gap: mob ? 56 : 72, alignItems: "center", position: "relative" }}>
         <div>
-          <div style={{ ...f(0), display: "inline-flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 700, letterSpacing: "0.09em", textTransform: "uppercase", color: c.brand, background: `${c.brandGlow}`, border: `1px solid ${c.brand}30`, padding: "5px 12px", borderRadius: 999, marginBottom: 28 }}>
-            <span style={{ width: 5, height: 5, borderRadius: "50%", background: c.brand, display: "inline-block" }} />
-            School Management Platform
+          <div style={{ ...f(0), display: "inline-flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 700, letterSpacing: "0.09em", textTransform: "uppercase", color: c.brandLight, background: `linear-gradient(135deg, rgba(224,184,61,0.22), rgba(74,171,204,0.22))`, border: `1px solid rgba(26,111,148,0.38)`, padding: "5px 12px", borderRadius: 999, marginBottom: 28 }}>
+            <span style={{ width: 5, height: 5, borderRadius: "50%", background: GRAD_H, display: "inline-block" }} />
+            {SCHOOL_TAGLINE}
           </div>
           <h1 style={{ ...f(80), fontFamily: "var(--font-display)", fontSize: `clamp(46px, 5.5vw, 78px)`, fontWeight: 800, color: c.txt, letterSpacing: "-0.038em", lineHeight: 1.03, margin: "0 0 24px" }}>
-            Your school.<br />
-            <span style={{ color: c.brand }}>Finally</span><br />
-            organised.
+            Every school.<br />
+            <span style={{ background: GRAD_H, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>One</span><br />
+            platform.
           </h1>
           <p style={{ ...f(160), fontSize: 17, color: c.txtSub, lineHeight: 1.72, maxWidth: 440, margin: "0 0 40px" }}>
-            {SCHOOL_NAME} unifies admissions, attendance, fees, payroll, and parent communication into one system — so every role has exactly what they need.
+            {SCHOOL_NAME} is a complete school management platform — admissions, attendance, fees, payroll, and parent communication in one place, built for schools of every size with a dedicated portal for every role.
           </p>
           <div style={{ ...f(240), display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link href="#get-access" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: c.brand, color: "#fff", fontWeight: 700, fontSize: 15, padding: "13px 26px", borderRadius: 10, textDecoration: "none", boxShadow: `0 4px 20px ${c.brandGlow}`, transition: "transform 0.2s, box-shadow 0.2s" }}
+            <Link href="#get-access" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: c.brandGrad, color: "#fff", fontWeight: 700, fontSize: 15, padding: "13px 26px", borderRadius: 10, textDecoration: "none", boxShadow: `0 4px 20px ${c.brandGlow}`, transition: "transform 0.2s, box-shadow 0.2s" }}
               onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = `0 10px 28px ${c.brandGlow}` }}
               onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = `0 4px 20px ${c.brandGlow}` }}
             >Get started <ArrowRight size={16} /></Link>
@@ -312,9 +321,9 @@ function Marquee() {
 function Stats() {
   const { c } = useT()
   const STATS = [
-    { to: 800, suffix: "+", label: "Students enrolled" },
-    { to: 87, suffix: "+", label: "Staff managed" },
-    { to: 63, suffix: "", label: "Access controls" },
+    { to: 100, suffix: "+", label: "Schools onboarded" },
+    { to: 50, suffix: "K+", label: "Students managed" },
+    { to: 12, suffix: "+", label: "Core modules" },
     { to: 5, suffix: "", label: "Role portals" },
   ]
   function Stat({ to, suffix, label }: { to: number; suffix: string; label: string }) {
@@ -366,14 +375,14 @@ function AdmissionsCard() {
   const stages = [
     { label: "Enquiry received", n: 48, pct: 100, color: c.brand },
     { label: "Documents verified", n: 31, pct: 65, color: c.brandLight },
-    { label: "Interview done", n: 24, pct: 50, color: "#A78BFA" },
-    { label: "Enrolled", n: 18, pct: 38, color: "#22C55E" },
+    { label: "Interview done", n: 24, pct: 50, color: PALETTE_BLUE_SOFT },
+    { label: "Enrolled", n: 18, pct: 38, color: PALETTE_BLUE_MED },
   ]
   return (
     <BCard>
       <Tag label="Admissions Pipeline" color={c.brand} />
-      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>From enquiry to enrolled — digitally</h3>
-      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 28 }}>Multi-step forms, document uploads, stage tracking from first contact to final enrolment.</p>
+      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>From enquiry to enrolled — for every school</h3>
+      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 28 }}>Multi-step forms, document uploads, and stage tracking — configurable per school, from first contact to final enrolment.</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {stages.map(s => (
           <div key={s.label}>
@@ -396,12 +405,12 @@ function AttCard() {
   const heat = [1,1,1,0.9,1,0.8,1, 1,0.7,1,1,0,1,1, 0.9,1,1,1,0.6,1,1, 1,1,0,1,1,0.85,1, 1,0.9,1,1,1,1,0]
   return (
     <BCard>
-      <Tag label="Attendance" color="#3B82F6" />
-      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Daily marking, instant reports</h3>
-      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 24 }}>One-click sheets, leave tracking, holiday calendar, and exportable monthly reports.</p>
+      <Tag label="Attendance" color={PALETTE_YELLOW_TEXT} />
+      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Attendance across every classroom</h3>
+      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 24 }}>One-click marking, leave tracking, holiday calendars, and exportable reports — standardised for all schools on the platform.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 5, marginBottom: 12 }}>
         {heat.map((v, i) => (
-          <div key={i} style={{ aspectRatio: "1", borderRadius: 4, background: v > 0.7 ? "#3B82F6" : v > 0.3 ? "#3B82F640" : c.border }} />
+          <div key={i} style={{ aspectRatio: "1", borderRadius: 4, background: v > 0.7 ? PALETTE_YELLOW : v > 0.3 ? `${PALETTE_BLUE_SOFT}66` : c.border }} />
         ))}
       </div>
       <div style={{ fontSize: 12, color: c.txtSub }}>Monthly heatmap · <b style={{ color: c.txt }}>96.4%</b> avg rate</div>
@@ -414,15 +423,15 @@ function FeeCard() {
   const bars = [62, 78, 48, 90, 70, 85, 95]
   return (
     <BCard>
-      <Tag label="Fee & Finance" color="#22C55E" />
-      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Collect, reconcile, report</h3>
-      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 20 }}>Structure fees by class, collect via Razorpay, auto-generate day statements. No spreadsheets.</p>
+      <Tag label="Fee & Finance" color={PALETTE_BLUE_MED} />
+      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Finance that scales with your school</h3>
+      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 20 }}>Each school structures fees by class, collects via Razorpay, and auto-generates statements — no spreadsheets required.</p>
       <div style={{ fontFamily: "var(--font-display)", fontSize: 30, fontWeight: 800, color: c.txt, letterSpacing: "-0.04em", marginBottom: 14 }}>
-        ₹84,200 <span style={{ fontSize: 13, fontWeight: 500, color: "#22C55E" }}>this month</span>
+        ₹84,200 <span style={{ fontSize: 13, fontWeight: 500, color: PALETTE_BLUE_SOFT }}>this month</span>
       </div>
       <div style={{ display: "flex", alignItems: "flex-end", gap: 5, height: 44 }}>
         {bars.map((h, i) => (
-          <div key={i} style={{ flex: 1, height: `${h}%`, background: "#22C55E", borderRadius: "3px 3px 0 0", opacity: i === 6 ? 1 : 0.2 + i * 0.1 }} />
+          <div key={i} style={{ flex: 1, height: `${h}%`, background: GRAD_H, borderRadius: "3px 3px 0 0", opacity: i === 6 ? 1 : 0.2 + i * 0.1 }} />
         ))}
       </div>
     </BCard>
@@ -434,17 +443,17 @@ function TransportCard() {
   const pts = [[30,90],[60,52],[100,72],[140,34],[175,52]]
   return (
     <BCard>
-      <Tag label="Transport & GPS" color="#F59E0B" />
-      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Live bus tracking for every parent</h3>
-      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 20 }}>Register routes, assign students, and let parents track buses on their phone — in real time.</p>
-      <div style={{ position: "relative", height: 100, background: c.dark ? "rgba(245,158,11,0.05)" : "rgba(245,158,11,0.04)", borderRadius: 12, border: `1px solid rgba(245,158,11,0.15)`, overflow: "hidden" }}>
+      <Tag label="Transport & GPS" color={PALETTE_BLUE_SOFT} />
+      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Live transport tracking for every parent</h3>
+      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 20 }}>Schools register routes, assign students, and give parents real-time bus tracking on their phones.</p>
+      <div style={{ position: "relative", height: 100, background: c.dark ? "linear-gradient(135deg, rgba(224,184,61,0.14), rgba(26,111,148,0.16))" : "linear-gradient(135deg, rgba(224,184,61,0.22), rgba(74,171,204,0.28))", borderRadius: 12, border: `1px solid rgba(26,111,148,0.32)`, overflow: "hidden" }}>
         <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} viewBox="0 0 200 110" preserveAspectRatio="none">
-          <polyline points={pts.map(p => p.join(",")).join(" ")} fill="none" stroke={`${c.brand}60`} strokeWidth={2} strokeDasharray="5 3" />
+          <polyline points={pts.map(p => p.join(",")).join(" ")} fill="none" stroke="rgba(26,111,148,0.65)" strokeWidth={2} strokeDasharray="5 3" />
         </svg>
         {pts.map(([x, y], i) => (
-          <div key={i} style={{ position: "absolute", left: `${(x / 200) * 100}%`, top: `${(y / 110) * 100}%`, width: i === 2 ? 10 : 7, height: i === 2 ? 10 : 7, borderRadius: "50%", background: i === 2 ? "#22C55E" : c.brand, transform: "translate(-50%,-50%)", boxShadow: i === 2 ? "0 0 10px #22C55E" : undefined }} />
+          <div key={i} style={{ position: "absolute", left: `${(x / 200) * 100}%`, top: `${(y / 110) * 100}%`, width: i === 2 ? 10 : 7, height: i === 2 ? 10 : 7, borderRadius: "50%", background: i === 2 ? PALETTE_BLUE_MED : PALETTE_YELLOW, transform: "translate(-50%,-50%)", boxShadow: i === 2 ? `0 0 10px ${PALETTE_BLUE_MED}` : undefined }} />
         ))}
-        <div style={{ position: "absolute", bottom: 8, left: 12, fontSize: 11, color: c.txtSub, fontWeight: 600 }}>3 routes · 14 buses active</div>
+        <div style={{ position: "absolute", bottom: 8, left: 12, fontSize: 11, color: c.txtSub, fontWeight: 600 }}>Multi-route · Real-time fleet view</div>
       </div>
     </BCard>
   )
@@ -459,17 +468,17 @@ function PayrollCard() {
   ]
   return (
     <BCard>
-      <Tag label="Payroll & HR" color="#EC4899" />
-      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Salary processing, automated</h3>
-      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 20 }}>Calculate salaries, generate PDF slips, track revisions. Monthly payroll for 87 staff in minutes.</p>
+      <Tag label="Payroll & HR" color={PALETTE_BLUE_MED} />
+      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Payroll built for school staff</h3>
+      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 20 }}>Calculate salaries, generate PDF slips, and track revisions — monthly payroll for teaching, admin, and support staff in minutes.</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {rows.map(r => (
-          <div key={r.name} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", background: c.dark ? "rgba(236,72,153,0.07)" : "rgba(236,72,153,0.05)", borderRadius: 10, border: `1px solid rgba(236,72,153,0.12)` }}>
+          <div key={r.name} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", background: c.dark ? "rgba(26,111,148,0.16)" : "rgba(74,171,204,0.22)", borderRadius: 10, border: `1px solid rgba(26,111,148,0.28)` }}>
             <div>
               <div style={{ fontSize: 12, fontWeight: 600, color: c.txt }}>{r.name}</div>
               <div style={{ fontSize: 11, color: c.txtSub }}>{r.n} members</div>
             </div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "#EC4899" }}>{r.amt}</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: PALETTE_BLUE_MED }}>{r.amt}</div>
           </div>
         ))}
       </div>
@@ -480,21 +489,21 @@ function PayrollCard() {
 function CommCard() {
   const { c } = useT()
   const msgs = [
-    { ch: "WhatsApp", txt: "Fee reminder sent to Class 5A parents", time: "2m ago", dot: "#25D366" },
-    { ch: "Push", txt: "School closed tomorrow — Holiday notice", time: "1h ago", dot: c.brand },
-    { ch: "SMS", txt: "Exam schedule published for Class 10", time: "3h ago", dot: "#F59E0B" },
+    { ch: "WhatsApp", txt: "Fee reminder dispatched to parents", time: "2m ago", dot: "#25D366" },
+    { ch: "Push", txt: "Holiday notice sent across schools", time: "1h ago", dot: c.brand },
+    { ch: "SMS", txt: "Exam schedule published platform-wide", time: "3h ago", dot: PALETTE_YELLOW_TEXT },
   ]
   return (
     <BCard>
-      <Tag label="Communication Hub" color="#8B5CF6" />
-      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Reach every parent, every time</h3>
-      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 20 }}>WhatsApp, SMS, push, and in-app — from one screen, with approval workflow before dispatch.</p>
+      <Tag label="Communication Hub" color={PALETTE_BLUE_SOFT} />
+      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 700, color: c.txt, letterSpacing: "-0.02em", marginBottom: 8 }}>Reach parents at every school</h3>
+      <p style={{ fontSize: 14, color: c.txtSub, lineHeight: 1.65, marginBottom: 20 }}>WhatsApp, SMS, push, and in-app messaging from one hub — with approval workflows before anything goes out.</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {msgs.map(m => (
-          <div key={m.ch} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 14px", background: c.dark ? "rgba(139,92,246,0.07)" : "rgba(139,92,246,0.05)", borderRadius: 10, border: `1px solid rgba(139,92,246,0.12)` }}>
+          <div key={m.ch} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 14px", background: c.dark ? "linear-gradient(135deg, rgba(224,184,61,0.12), rgba(26,111,148,0.16))" : "linear-gradient(135deg, rgba(224,184,61,0.18), rgba(74,171,204,0.24))", borderRadius: 10, border: `1px solid rgba(26,111,148,0.28)` }}>
             <div style={{ width: 8, height: 8, borderRadius: "50%", background: m.dot, flexShrink: 0 }} />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#8B5CF6", marginBottom: 1 }}>{m.ch}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: PALETTE_BLUE_SOFT, marginBottom: 1 }}>{m.ch}</div>
               <div style={{ fontSize: 12, color: c.txtSub, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{m.txt}</div>
             </div>
             <div style={{ fontSize: 11, color: c.txtMuted, flexShrink: 0 }}>{m.time}</div>
@@ -521,8 +530,8 @@ function Features() {
       <div style={{ maxWidth: 1200, margin: "0 auto", paddingTop: 96 }}>
         <Reveal>
           <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: c.brand, marginBottom: 12 }}>Platform capabilities</p>
-          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(30px, 4vw, 50px)", fontWeight: 800, color: c.txt, letterSpacing: "-0.035em", lineHeight: 1.1, marginBottom: 12 }}>Every function your school needs</h2>
-          <p style={{ fontSize: 16, color: c.txtSub, lineHeight: 1.7, maxWidth: 480, marginBottom: 56 }}>Purpose-built modules that work together — not a bundle of disconnected tools.</p>
+          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(30px, 4vw, 50px)", fontWeight: 800, color: c.txt, letterSpacing: "-0.035em", lineHeight: 1.1, marginBottom: 12 }}>Everything schools need, in one OS</h2>
+          <p style={{ fontSize: 16, color: c.txtSub, lineHeight: 1.7, maxWidth: 480, marginBottom: 56 }}>Purpose-built modules that work together across every school on the platform — not a bundle of disconnected tools.</p>
         </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "repeat(3, 1fr)", gap: 14 }}>
           {items.map((item, i) => (
@@ -539,10 +548,10 @@ function Features() {
 // ─── Portals ─────────────────────────────────────────────────────────────────
 
 const PORTALS = [
-  { role: "Admin", color: "#6366F1", glow: "rgba(99,102,241,0.08)", icon: Shield, sub: "Total control", pts: ["All students & staff", "Finance dashboards", "63 access controls", "Payroll & HR"] },
-  { role: "Teacher", color: "#3B82F6", glow: "rgba(59,130,246,0.08)", icon: BookOpen, sub: "Class tools", pts: ["Mark daily attendance", "Student grades", "Class timetable", "Message parents"] },
-  { role: "Parent", color: "#22C55E", glow: "rgba(34,197,94,0.08)", icon: UserCheck, sub: "Child visibility", pts: ["Live GPS tracking", "Pay fees online", "View attendance", "School alerts"] },
-  { role: "Student", color: "#F59E0B", glow: "rgba(245,158,11,0.08)", icon: GraduationCap, sub: "Academic access", pts: ["Own attendance", "Study materials", "Test scores", "Notifications"] },
+  { role: "Admin", color: PALETTE_BLUE_MED, glow: "rgba(26,111,148,0.18)", icon: Shield, sub: "School-wide control", pts: ["Manage students & staff", "Finance dashboards", "Granular access controls", "Payroll & HR"] },
+  { role: "Teacher", color: PALETTE_YELLOW_TEXT, glow: "rgba(224,184,61,0.2)", icon: BookOpen, sub: "Classroom tools", pts: ["Mark daily attendance", "Student grades", "Class timetable", "Message parents"] },
+  { role: "Parent", color: PALETTE_BLUE_SOFT, glow: "rgba(46,136,176,0.18)", icon: UserCheck, sub: "Full child visibility", pts: ["Live GPS tracking", "Pay fees online", "View attendance", "School alerts"] },
+  { role: "Student", color: PALETTE_SKY, glow: "rgba(74,171,204,0.2)", icon: GraduationCap, sub: "Academic access", pts: ["Own attendance", "Study materials", "Test scores", "Notifications"] },
 ]
 
 function Portals() {
@@ -551,9 +560,9 @@ function Portals() {
     <section id="portals" style={{ padding: "96px 24px 120px" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <Reveal>
-          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#C9A84C", marginBottom: 12 }}>Role-based portals</p>
+          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: PALETTE_BLUE_MED, marginBottom: 12 }}>Role-based portals</p>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(30px, 4vw, 50px)", fontWeight: 800, color: c.txt, letterSpacing: "-0.035em", lineHeight: 1.1, marginBottom: 56 }}>
-            One system.<br />Four experiences.
+            One platform.<br />Every role, every school.
           </h2>
         </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
@@ -600,9 +609,9 @@ function Portals() {
 function HowItWorks() {
   const { c } = useT()
   const STEPS = [
-    { n: "01", title: "Onboard your school", body: "Set up classes, sections, subjects, and staff roles in minutes. Import existing student records from Excel in one click.", icon: Layers },
-    { n: "02", title: "Connect every stakeholder", body: "Create accounts for teachers, parents, and students. Each portal shows exactly what each role needs.", icon: Users },
-    { n: "03", title: "Everything runs in one place", body: "Attendance, fees, payroll, and communication flow through the platform. Reports update in real time.", icon: Zap },
+    { n: "01", title: "Schools onboard in minutes", body: "Each school sets up classes, sections, subjects, and staff roles quickly. Import existing student records from Excel in one click.", icon: Layers },
+    { n: "02", title: "Connect every stakeholder", body: "Teachers, parents, and students get role-specific portals — configured per school, managed from one platform.", icon: Users },
+    { n: "03", title: "One OS, unlimited schools", body: "Attendance, fees, payroll, and communication run through a single operating system. Reports update in real time for every school.", icon: Zap },
   ]
   return (
     <section id="how-it-works" style={{ padding: "0 24px 120px", background: c.bgAlt }}>
@@ -610,7 +619,7 @@ function HowItWorks() {
         <Reveal>
           <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: c.brand, marginBottom: 12 }}>Getting started</p>
           <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(30px, 4vw, 50px)", fontWeight: 800, color: c.txt, letterSpacing: "-0.035em", lineHeight: 1.1, marginBottom: 56 }}>
-            Up and running<br />in a day.
+            Any school live<br />in a day.
           </h2>
         </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
@@ -643,17 +652,18 @@ function CtaBanner() {
     <section id="get-access" style={{ padding: "96px 24px 120px" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <Reveal dir="zoom">
-          <div style={{ background: c.brand, borderRadius: 24, padding: "clamp(48px,6vw,88px) clamp(32px,6vw,80px)", position: "relative", overflow: "hidden" }}>
-            <div style={{ position: "absolute", top: -80, right: -80, width: 320, height: 320, borderRadius: "50%", background: "rgba(255,255,255,0.06)", pointerEvents: "none" }} />
-            <div style={{ position: "absolute", bottom: -100, left: -60, width: 280, height: 280, borderRadius: "50%", background: "rgba(255,255,255,0.04)", pointerEvents: "none" }} />
+          <div style={{ background: c.brandGrad, borderRadius: 24, padding: "clamp(48px,6vw,88px) clamp(32px,6vw,80px)", position: "relative", overflow: "hidden" }}>
+            <div style={{ position: "absolute", top: -80, right: -80, width: 320, height: 320, borderRadius: "50%", background: "rgba(255,255,255,0.08)", pointerEvents: "none" }} />
+            <div style={{ position: "absolute", bottom: -100, left: -60, width: 280, height: 280, borderRadius: "50%", background: "rgba(26,111,148,0.2)", pointerEvents: "none" }} />
+            <div style={{ position: "absolute", top: "30%", right: "15%", width: 200, height: 200, borderRadius: "50%", background: "rgba(224,184,61,0.18)", pointerEvents: "none" }} />
             <div style={{ position: "relative", maxWidth: 580 }}>
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(28px,4vw,52px)", fontWeight: 800, color: "#fff", letterSpacing: "-0.035em", lineHeight: 1.1, marginBottom: 18 }}>
-                Start managing your school smarter today
+                Bring {SCHOOL_NAME} to your school
               </h2>
               <p style={{ fontSize: 17, color: "rgba(255,255,255,0.72)", lineHeight: 1.65, marginBottom: 36 }}>
-                Sign in to explore every module — admissions, fees, attendance, payroll — all from one dashboard.
+                Join schools already running admissions, fees, attendance, and payroll on one unified platform — built for institutions of every size.
               </p>
-              <Link href="#get-access" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: c.brand, fontWeight: 700, fontSize: 15, padding: "13px 26px", borderRadius: 10, textDecoration: "none", boxShadow: "0 4px 16px rgba(0,0,0,0.15)", transition: "transform 0.2s, box-shadow 0.2s" }}
+              <Link href="#get-access" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: PALETTE_BLUE_MED, fontWeight: 700, fontSize: 15, padding: "13px 26px", borderRadius: 10, textDecoration: "none", boxShadow: "0 4px 16px rgba(0,0,0,0.15)", transition: "transform 0.2s, box-shadow 0.2s" }}
                 onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,0.22)" }}
                 onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(0,0,0,0.15)" }}
               >Get access now <ArrowRight size={16} /></Link>
@@ -673,11 +683,11 @@ function Footer() {
     <footer style={{ borderTop: `1px solid ${c.border}`, padding: "36px 24px" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-          <div style={{ width: 26, height: 26, borderRadius: 7, background: `linear-gradient(135deg, ${c.brand}, #4338CA)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 26, height: 26, borderRadius: 7, background: GRAD_MAIN, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <GraduationCap size={14} color="#fff" />
           </div>
           <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 15, color: c.txt }}>{SCHOOL_NAME}</span>
-          <span style={{ fontSize: 13, color: c.txtMuted }}>· School Management Platform</span>
+          <span style={{ fontSize: 13, color: c.txtMuted }}>· {SCHOOL_TAGLINE}</span>
         </div>
         <div style={{ display: "flex", gap: 24, alignItems: "center" }}>
           <span style={{ fontSize: 13, color: c.txtMuted }}>Built by Aviontive LLP</span>
